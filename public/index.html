@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Router</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M5 7.5h8.8M5 12h14M5 16.5h6.4" />
+              <path d="m15.5 16 3 3 4.5-5.5" />
+            </svg>
+          </span>
+          <div>
+            <h1>Task Router</h1>
+            <p>把任務分配送進指定的 Notion database</p>
+          </div>
+        </div>
+        <div class="connection" id="connectionState">
+          <span class="dot"></span>
+          <span>檢查連線中</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <form class="task-form panel" id="taskForm">
+          <div class="section-heading">
+            <h2>新增任務</h2>
+            <p>輸入後會由本機後端透過 Notion API 建立 page。</p>
+          </div>
+
+          <label>
+            <span>任務名稱</span>
+            <input name="title" autocomplete="off" placeholder="例：整理五月客訴追蹤清單" required />
+          </label>
+
+          <div class="form-grid">
+            <label>
+              <span>負責人</span>
+              <select name="assignee" required></select>
+            </label>
+            <label>
+              <span>截止日期</span>
+              <input name="dueDate" type="date" required />
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>優先順序</span>
+              <select name="priority" required></select>
+            </label>
+            <label>
+              <span>專案</span>
+              <select name="project" required></select>
+            </label>
+          </div>
+
+          <label>
+            <span>補充說明</span>
+            <textarea name="notes" rows="5" placeholder="交付內容、背景、注意事項"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 12 15-7-7 15-2-6-6-2Z" />
+                <path d="m10 14 4-4" />
+              </svg>
+              <span>送到 Notion</span>
+            </button>
+            <button type="button" class="ghost-button" id="resetButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7" />
+                <path d="M3 4v5h5" />
+              </svg>
+              <span>清空</span>
+            </button>
+          </div>
+
+          <p class="message" id="formMessage" role="status"></p>
+        </form>
+
+        <aside class="queue panel">
+          <div class="queue-header">
+            <div class="section-heading">
+              <h2>最近送出的任務</h2>
+              <p id="databaseLabel">等待 Notion 設定</p>
+            </div>
+            <button type="button" class="icon-button" id="refreshButton" title="重新整理">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12a8 8 0 0 1-13.7 5.7" />
+                <path d="M4 12A8 8 0 0 1 17.7 6.3" />
+                <path d="M8 18H5v3" />
+                <path d="M16 6h3V3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>任務</th>
+                  <th>負責人</th>
+                  <th>期限</th>
+                  <th>優先</th>
+                  <th>同步</th>
+                </tr>
+              </thead>
+              <tbody id="taskRows"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4h10l3 4v12H4V4h3Z" />
+              <path d="M8 13h8M8 17h5M17 4v4h3" />
+            </svg>
+            <p>送出第一筆任務後，這裡會顯示同步紀錄。</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

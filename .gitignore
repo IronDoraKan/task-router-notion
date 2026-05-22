@@ -1,0 +1,9 @@
+.env
+data/
+node_modules/
+npm-debug.log*
+server.log
+server.err.log
+server.pid
+qa-*.png
+*.local
